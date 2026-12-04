@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-04
+goal: Создать рабочую основу Next.js-приложения для последующей разработки функций
+skip_specs: true
