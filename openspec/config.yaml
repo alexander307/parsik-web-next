@@ -1,0 +1,36 @@
+schema: spec-driven
+
+context: |
+  Language: Russian
+  All artifacts must be written in Russian.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+operations:
+  apply:
+    guidance:
+      - Invoke .github/agents/bilingual-comments.agent.md after implementation to add or update bilingual comments in changed source files; the agent must not modify application logic.
+      - Invoke .github/agents/project-overview.agent.md after implementation and before marking tasks complete; synchronize ABOUT.md and ABOUT_RU.md from the implemented code only.
+  archive:
+    guidance:
+      - Recheck ABOUT.md and ABOUT_RU.md against the current code; update both only if the implemented project changed.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
