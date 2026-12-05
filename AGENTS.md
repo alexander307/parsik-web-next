@@ -34,4 +34,4 @@ At the end of each opsx iteration, before the final commit, invoke `.github/agen
 
 ## API Type Syncer
 
-When the backend API changes, invoke `.github/agents/api-type-syncer.agent.md` to check API availability at `127.0.0.1:8000` and update TypeScript types in `src/types/api.ts` from the live OpenAPI spec. The agent does not modify application logic.
+When the backend API changes, invoke `.github/agents/api-type-syncer.agent.md` to check API availability at `127.0.0.1:8000` and update TypeScript types in `src/types/api.ts` from the live OpenAPI spec. The agent fails immediately on the first error, reports the exact step and root cause, and does not modify application logic or `src/types/api.ts` after a failed check.

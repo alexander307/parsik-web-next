@@ -37,5 +37,10 @@
     "msw": "^2.15.0",
     "typescript": "^5",
     "vitest": "^4.1.12"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

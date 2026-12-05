@@ -146,6 +146,97 @@ export interface UserResponse {
 }
 
 // ============================================================
+// Схемы обращений
+// Ticket schemas
+// ============================================================
+
+// Статус обращения.
+// Ticket status.
+export type TicketStatus = "open" | "in_progress" | "closed";
+
+// Данные для создания обращения.
+// Data for creating a ticket.
+export type TicketCreate = Record<string, never>;
+
+// Данные для обновления обращения.
+// Data for updating a ticket.
+export interface TicketUpdate {
+  // Новый статус обращения.
+  // New ticket status.
+  status?: TicketStatus | null;
+
+  // ID назначенного администратора.
+  // Assigned administrator ID.
+  assigned_admin_id?: number | null;
+}
+
+// Ответ API с данными обращения.
+// API response with ticket data.
+export interface TicketResponse {
+  id: number;
+  user_id: number;
+  assigned_admin_id?: number | null;
+  status: TicketStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+// Данные для создания сообщения обращения.
+// Data for creating a ticket message.
+export interface TicketMessageCreate {
+  text?: string | null;
+}
+
+// Данные для обновления сообщения обращения.
+// Data for updating a ticket message.
+export interface TicketMessageUpdate {
+  text?: string | null;
+}
+
+// Вложение сообщения обращения.
+// Ticket message attachment.
+export interface TicketMessageAttachmentCreate {
+  url: string;
+  file_size: number;
+  sort_order?: number;
+}
+
+// Ответ API с данными вложения сообщения.
+// API response with ticket message attachment data.
+export interface TicketMessageAttachmentResponse {
+  url: string;
+  file_size: number;
+  sort_order?: number;
+  id: number;
+}
+
+// Ответ API с данными сообщения обращения.
+// API response with ticket message data.
+export interface TicketMessageResponse {
+  text?: string | null;
+  id: number;
+  ticket_id: number;
+  sender_id: number;
+  created_at: string;
+  updated_at: string;
+  attachments?: TicketMessageAttachmentResponse[];
+}
+
+// Данные для обновления статуса прочтения обращения.
+// Data for updating a ticket read status.
+export interface TicketReadStatusUpdate {
+  user_id: number;
+}
+
+// Ответ API со статусом прочтения обращения.
+// API response with ticket read status.
+export interface TicketReadStatusResponse {
+  ticket_id: number;
+  user_id: number;
+  read_at?: string | null;
+}
+
+// ============================================================
 // Ошибки валидации
 // Validation errors
 // ============================================================
@@ -197,6 +288,22 @@ export interface UsersListParams {
   offset?: number;
 }
 
+// Параметры запроса списка обращений.
+// Parameters for listing tickets.
+export interface TicketsListParams {
+  user_id?: number | null;
+  status?: TicketStatus | null;
+  limit?: number;
+  offset?: number;
+}
+
+// Параметры запроса списка сообщений обращения.
+// Parameters for listing ticket messages.
+export interface TicketMessagesListParams {
+  limit?: number;
+  offset?: number;
+}
+
 // Ответ на GET /users/ — список пользователей.
 // Response for GET /users/ — list of users.
 export type UsersListResponse = UserResponse[];
@@ -234,6 +341,24 @@ export type HealthCheckResponse = Record<string, unknown>;
 // Parameters for user operations by ID.
 export interface UserByIdParams {
   user_id: number;
+}
+
+// Параметры операции с обращением по ID.
+// Parameters for ticket operations by ID.
+export interface TicketByIdParams {
+  ticket_id: number;
+}
+
+// Параметры операции с сообщением по ID.
+// Parameters for ticket message operations by ID.
+export interface TicketMessageByIdParams {
+  message_id: number;
+}
+
+// Параметры операции с вложением по ID.
+// Parameters for ticket attachment operations by ID.
+export interface TicketAttachmentByIdParams {
+  attachment_id: number;
 }
 
 // Типы для всех эндпоинтов API.
@@ -280,6 +405,102 @@ export interface ApiEndpoints {
   "DELETE /users/{user_id}": {
     params: UserByIdParams;
     response: UserDeleteResponse;
+    error: HTTPValidationError;
+  };
+
+  "GET /tickets/": {
+    params: TicketsListParams;
+    response: TicketResponse[];
+    error: HTTPValidationError;
+  };
+
+  "POST /tickets/": {
+    body: TicketCreate;
+    response: TicketResponse;
+    error: HTTPValidationError;
+  };
+
+  "GET /tickets/{ticket_id}": {
+    params: TicketByIdParams;
+    response: TicketResponse;
+    error: HTTPValidationError;
+  };
+
+  "PUT /tickets/{ticket_id}": {
+    params: TicketByIdParams;
+    body: TicketUpdate;
+    response: TicketResponse;
+    error: HTTPValidationError;
+  };
+
+  "DELETE /tickets/{ticket_id}": {
+    params: TicketByIdParams;
+    response: null;
+    error: HTTPValidationError;
+  };
+
+  "GET /tickets/{ticket_id}/messages/": {
+    params: TicketByIdParams & TicketMessagesListParams;
+    response: TicketMessageResponse[];
+    error: HTTPValidationError;
+  };
+
+  "POST /tickets/{ticket_id}/messages/": {
+    params: TicketByIdParams;
+    body: TicketMessageCreate;
+    response: TicketMessageResponse;
+    error: HTTPValidationError;
+  };
+
+  "PUT /tickets/messages/{message_id}": {
+    params: TicketMessageByIdParams;
+    body: TicketMessageUpdate;
+    response: TicketMessageResponse;
+    error: HTTPValidationError;
+  };
+
+  "DELETE /tickets/messages/{message_id}": {
+    params: TicketMessageByIdParams;
+    response: null;
+    error: HTTPValidationError;
+  };
+
+  "GET /tickets/messages/{message_id}/attachments/": {
+    params: TicketMessageByIdParams;
+    response: TicketMessageAttachmentResponse[];
+    error: HTTPValidationError;
+  };
+
+  "POST /tickets/messages/{message_id}/attachments/": {
+    params: TicketMessageByIdParams;
+    body: TicketMessageAttachmentCreate;
+    response: TicketMessageAttachmentResponse;
+    error: HTTPValidationError;
+  };
+
+  "PUT /tickets/attachments/{attachment_id}": {
+    params: TicketAttachmentByIdParams;
+    body: TicketMessageAttachmentCreate;
+    response: TicketMessageAttachmentResponse;
+    error: HTTPValidationError;
+  };
+
+  "DELETE /tickets/attachments/{attachment_id}": {
+    params: TicketAttachmentByIdParams;
+    response: null;
+    error: HTTPValidationError;
+  };
+
+  "GET /tickets/{ticket_id}/read-status/": {
+    params: TicketByIdParams;
+    response: TicketReadStatusResponse[];
+    error: HTTPValidationError;
+  };
+
+  "POST /tickets/{ticket_id}/read-status/": {
+    params: TicketByIdParams;
+    body: TicketReadStatusUpdate;
+    response: TicketReadStatusResponse;
     error: HTTPValidationError;
   };
 

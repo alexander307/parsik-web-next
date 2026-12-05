@@ -1,7 +1,8 @@
 // Обработчики моков для имитации API-эндпоинтов.
 // Mock handlers for simulating API endpoints.
 import { http, HttpResponse } from "msw";
-import { mockUsers, mockPasswords } from "./users";
+import { createMockAccount, getAllMockAccounts } from "./account-store";
+import type { UserCreate } from "../types/api";
 
 // Возвращает статус здоровья приложения.
 // Returns the application health status.
@@ -25,31 +26,95 @@ export const createMockDataHandler = http.post("/api/mock/data", async ({ reques
 // Имитация входа пользователя по логину/email/телефону.
 // Simulates user login by username/email/phone.
 export const loginHandler = http.post("/auth/login", async ({ request }) => {
-  const body = await request.json().catch(() => ({} as Record<string, unknown>));
-  const { identifier, password } = body as { identifier?: string; password?: string };
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return new HttpResponse(null, { status: 400 });
+  }
+  if (!body || typeof body !== "object") {
+    return new HttpResponse(null, { status: 400 });
+  }
+  const { identifier, password } = body as Record<string, unknown>;
 
-  if (!identifier || !password) {
+  if (typeof identifier !== "string" || typeof password !== "string") {
+    return new HttpResponse(null, { status: 400 });
+  }
+  const normalizedIdentifier = identifier.trim();
+  if (!normalizedIdentifier || !password) {
     return new HttpResponse(null, { status: 400 });
   }
 
   // Поиск пользователя по логину, email или телефону.
   // Find user by login, email, or phone.
-  const user = mockUsers.find(
-    (u) =>
-      u.login === identifier ||
-      u.email === identifier ||
-      u.phone === identifier
+  const account = getAllMockAccounts(window.localStorage).find(
+    ({ user }) =>
+      user.login.trim().toLowerCase() === normalizedIdentifier.toLowerCase() ||
+      user.email.trim().toLowerCase() === normalizedIdentifier.toLowerCase() ||
+      user.phone?.trim() === normalizedIdentifier
   );
 
   // Проверка пароля.
   // Password verification.
-  if (!user || mockPasswords[user.id] !== password) {
+  if (!account || !account.user.is_active || account.password !== password) {
     return new HttpResponse(null, { status: 401 });
   }
 
   // Успешный вход — возвращаем данные пользователя.
   // Successful login — return user data.
-  return HttpResponse.json(user);
+  return HttpResponse.json(account.user);
+});
+
+// Создаёт mock-аккаунт с уникальными логином и email.
+// Creates a mock account with a unique login and email.
+export const registerHandler = http.post("/auth/register", async ({ request }) => {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return new HttpResponse(null, { status: 400 });
+  }
+  if (!body || typeof body !== "object") {
+    return new HttpResponse(null, { status: 400 });
+  }
+
+  const input = body as Partial<UserCreate>;
+  const login = input.login?.trim();
+  const email = input.email?.trim();
+  const firstName = input.first_name?.trim();
+  const lastName = input.last_name?.trim();
+  const password = input.password;
+  const validEmail = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (
+    !login ||
+    login.length > 64 ||
+    !validEmail ||
+    !firstName ||
+    firstName.length > 100 ||
+    !lastName ||
+    lastName.length > 100 ||
+    !password ||
+    password.length < 8 ||
+    password.length > 255
+  ) {
+    return HttpResponse.json({ error: "invalid_registration_data" }, { status: 400 });
+  }
+
+  const userInput: UserCreate = {
+    ...input,
+    login,
+    email,
+    first_name: firstName,
+    last_name: lastName,
+    password,
+  };
+  const result = createMockAccount(userInput, window.localStorage);
+  if (!result.success) {
+    return HttpResponse.json({ error: result.reason }, { status: 409 });
+  }
+
+  return HttpResponse.json(result.account.user, { status: 201 });
 });
 
 // Экспортирует все обработчики единым массивом.
@@ -59,4 +124,5 @@ export const handlers = [
   getMockDataHandler,
   createMockDataHandler,
   loginHandler,
+  registerHandler,
 ];

@@ -2,14 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import MuiThemeProvider from "../components/MuiThemeProvider";
 import AppLayout from "../components/Layout";
-
-// Инициализация мок-сервера в режиме разработки для имитации API.
-// Initialize mock server in development mode for API simulation.
-if (typeof window !== "undefined") {
-  import("../mocks/browser").then(({ worker }) => {
-    worker.start();
-  });
-}
+import { MockAuthProvider } from "../auth/mock-auth-context";
+import MockServiceWorker from "../mocks/MockServiceWorker";
 
 // Метаданные документа: заголовок и описание.
 // Document metadata: title and description.
@@ -25,7 +19,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <MuiThemeProvider>
-          <AppLayout>{children}</AppLayout>
+          <MockServiceWorker>
+            <MockAuthProvider>
+              <AppLayout>{children}</AppLayout>
+            </MockAuthProvider>
+          </MockServiceWorker>
         </MuiThemeProvider>
       </body>
     </html>

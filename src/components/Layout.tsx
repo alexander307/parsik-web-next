@@ -14,10 +14,12 @@ import {
   IconButton,
 } from "@mui/material";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   MenuBookOutlined,
   Telegram,
 } from "@mui/icons-material";
+import { useMockAuth } from "../auth/mock-auth-context";
 
 // Иконка ВКонтакте — кастомная SVG, так как в @mui/icons-material нет VK.
 // VKontakte icon — custom SVG, as VK is not in @mui/icons-material.
@@ -38,6 +40,28 @@ function VKIcon() {
 // Общий layout — обёртка с AppBar (Header), Content и Footer.
 // Common layout — wrapper with AppBar (Header), Content and Footer.
 export default function AppLayout({ children }: { children: ReactNode }) {
+  // Состояние mock-сессии управляет кнопками входа, профиля и выхода.
+  // Mock session state controls sign-in, profile, and sign-out buttons.
+  const { user, logout } = useMockAuth();
+  const router = useRouter();
+
+  // Завершает mock-сессию и переводит пользователя на страницу входа.
+  // Ends the mock session and redirects the user to the login page.
+  const handleLogout = () => {
+    logout();
+    router.push("/login");
+  };
+
+  // Показывает ФИО в шапке или резервный логин, если имён нет.
+  // Shows the full name in the header or falls back to the login.
+  const displayName = user
+    ? user.first_name.trim() && user.last_name.trim()
+      ? [user.first_name, user.middle_name, user.last_name]
+          .filter((name) => name?.trim())
+          .join(" ")
+      : user.login
+    : "";
+
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       {/* Шапка — логотип слева, кнопки авторизации справа.
@@ -45,19 +69,44 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <AppBar position="static" sx={{ background: "#fff" }}>
         <Container maxWidth="xl">
           <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            {/* Логотип — кликабельный, ведёт на главную.
+                Logo — clickable, links to home. */}
+            <Link
+              href="/"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                cursor: "pointer",
+                transition: "opacity 0.2s",
+                textDecoration: "none",
+              }}
+            >
               <MenuBookOutlined sx={{ fontSize: 28, color: "#1976d2" }} />
               <Typography variant="h6" sx={{ fontWeight: 600, color: "text.primary" }}>
                 Next.js App
               </Typography>
-            </Box>
+            </Link>
             <Box sx={{ display: "flex", gap: 1 }}>
-              <Button variant="contained" color="primary">
-                Регистрация
-              </Button>
-              <Button variant="outlined" color="primary">
-                Вход
-              </Button>
+              {user ? (
+                <>
+                  <Button variant="outlined" color="primary" component={Link} href="/dashboard">
+                    {displayName}
+                  </Button>
+                  <Button variant="text" color="primary" onClick={handleLogout}>
+                    Выйти
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="contained" color="primary" component={Link} href="/register">
+                    Регистрация
+                  </Button>
+                  <Button variant="outlined" color="primary" component={Link} href="/login">
+                    Вход
+                  </Button>
+                </>
+              )}
             </Box>
           </Toolbar>
         </Container>

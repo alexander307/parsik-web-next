@@ -17,11 +17,13 @@ import {
   IconButton,
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { useMockAuth } from "../../auth/mock-auth-context";
 
 // Страница входа — форма с полем логин/email/телефон и паролем.
 // Login page — form with login/email/phone and password fields.
 export default function LoginPage() {
   const router = useRouter();
+  const { login } = useMockAuth();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -54,19 +56,22 @@ export default function LoginPage() {
       try {
         // Имитация запроса к API.
         // Simulate API request.
-        const response = await fetch("http://127.0.0.1:8000/auth/login", {
+        const response = await fetch("/auth/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ identifier, password }),
+          body: JSON.stringify({ identifier: identifier.trim(), password }),
         });
 
         if (!response.ok) {
           throw new Error("Неверный логин или пароль");
         }
 
-        // Успешный вход — перенаправление на главную.
-        // Successful login — redirect to home.
-        router.push("/");
+        const user = await response.json();
+        login(user);
+
+        // Успешный вход — переход в личный кабинет.
+        // Successful login — open the user profile.
+        router.push("/dashboard");
       } catch {
         setError("Неверный логин или пароль");
       } finally {
