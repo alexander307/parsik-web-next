@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import AntdThemeWrapper from "../components/AntdThemeWrapper";
+import MuiThemeProvider from "../components/MuiThemeProvider";
+import AppLayout from "../components/Layout";
 
 // Инициализация мок-сервера в режиме разработки для имитации API.
 // Initialize mock server in development mode for API simulation.
@@ -23,7 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
-        <AntdThemeWrapper>{children}</AntdThemeWrapper>
+        <MuiThemeProvider>
+          <AppLayout>{children}</AppLayout>
+        </MuiThemeProvider>
       </body>
     </html>
   );

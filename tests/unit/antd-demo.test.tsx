@@ -1,21 +1,20 @@
-// Unit-тест для демонстрации тестирования Ant Design-компонентов.
-// Unit test for demonstrating Ant Design component testing.
+// Unit-тест для демонстрации тестирования MUI-компонентов.
+// Unit test for demonstrating MUI component testing.
 import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
-import { Button, Card, Typography } from "antd";
+import { Button, Card, Typography } from "@mui/material";
 
-const { Title, Paragraph } = Typography;
-
-describe("Ant Design components", () => {
+describe("MUI components", () => {
   it("рендерит кнопку с правильным текстом", () => {
-    render(<Button type="primary">Test Button</Button>);
+    render(<Button variant="contained">Test Button</Button>);
     expect(screen.getByRole("button", { name: /test button/i })).toBeInTheDocument();
   });
 
   it("рендерит карточку с заголовком и текстом", () => {
     render(
-      <Card title="My Card">
-        <Paragraph>Card content</Paragraph>
+      <Card>
+        <Typography variant="h6">My Card</Typography>
+        <Typography>Card content</Typography>
       </Card>
     );
     expect(screen.getByText("My Card")).toBeInTheDocument();
@@ -23,7 +22,7 @@ describe("Ant Design components", () => {
   });
 
   it("рендерит Typography с заголовком", () => {
-    render(<Title level={2}>Hello World</Title>);
+    render(<Typography variant="h4">Hello World</Typography>);
     expect(screen.getByRole("heading", { name: /hello world/i })).toBeInTheDocument();
   });
 });

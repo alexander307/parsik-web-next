@@ -1,38 +1,34 @@
-// Корневая страница приложения с демонстрацией Ant Design-компонентов.
-// Root application page with Ant Design component demo.
+// Корневая страница приложения с демонстрацией MUI-компонентов.
+// Root application page with MUI component demo.
 "use client";
 
-import { Suspense } from "react";
-import { Button, Card, Typography, Row, Col } from "antd";
-
-const { Title, Paragraph } = Typography;
-
-function HomeContent() {
-  return (
-    <div style={{ padding: "48px 0" }}>
-      <Row justify="center">
-        <Col xs={24} sm={18} md={12}>
-          <Title level={1}>Next.js is ready</Title>
-          <Paragraph>
-            Приложение использует Ant Design для UI-компонентов.
-          </Paragraph>
-          <Button type="primary" style={{ marginRight: 8 }}>
-            Primary
-          </Button>
-          <Button>Secondary</Button>
-          <Card title="Demo Card" style={{ marginTop: 16 }}>
-            <Paragraph>Это пример карточки Ant Design.</Paragraph>
-          </Card>
-        </Col>
-      </Row>
-    </div>
-  );
-}
+import { Button, Card, Typography, Container, Box } from "@mui/material";
 
 export default function Home() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <HomeContent />
-    </Suspense>
+    <Container maxWidth="sm">
+      <Box sx={{ mt: 4, mb: 4 }}>
+        <Typography variant="h4" component="h1" gutterBottom>
+          Next.js is ready
+        </Typography>
+        <Typography variant="body1" sx={{ mb: 1 }}>
+          Приложение использует MUI для UI-компонентов.
+        </Typography>
+        <Button variant="contained" color="primary" sx={{ mr: 1 }}>
+          Primary
+        </Button>
+        <Button variant="outlined" color="primary">
+          Secondary
+        </Button>
+        <Card sx={{ mt: 3 }}>
+          <Typography variant="h6" sx={{ mb: 1 }}>
+            Demo Card
+          </Typography>
+          <Typography variant="body2">
+            Это пример карточки MUI.
+          </Typography>
+        </Card>
+      </Box>
+    </Container>
   );
 }

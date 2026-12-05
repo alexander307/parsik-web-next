@@ -8,11 +8,12 @@ Empty Next.js project with no product-specific features yet.
 
 ## Main blocks
 
-- Root layout — provides the document metadata, shared page wrapper, and Ant Design ConfigProvider.
-- Global styles — applies the minimal base styling; Ant Design covers most settings.
+- Root layout — provides the document metadata, shared page wrapper, and MUI ThemeProvider.
+- Global styles — applies the minimal base styling; MUI CssBaseline covers most settings.
 - Mock server — intercepts network requests in the browser via MSW Service Worker for local API simulation; activated with `npm run dev:mock`.
-- UI library — Ant Design v5 provides ready-made components (Button, Card, Typography, etc.) with TypeScript support and built-in accessibility.
-- Unit testing — React Testing Library + jsdom for testing Ant Design components; configured via Vitest with `tests/unit/`.
+- UI library — MUI v6 provides ready-made components (Button, Card, Typography, etc.) with TypeScript support and built-in accessibility.
+- Common layout — shared `Layout` component with Header (logo + auth buttons) and Footer (contacts + social media icons); applied to all pages.
+- Unit testing — React Testing Library + jsdom for testing MUI components; configured via Vitest with `tests/unit/`.
 
 ## Agents
 

@@ -23,17 +23,24 @@ npm run dev:mock
 
 ## UI-библиотека
 
-Проект использует [Ant Design v5](https://ant.design/) — набор React-компонентов с TypeScript-типизацией и встроенной доступностью.
+Проект использует [MUI v6](https://mui.com/) — набор React-компонентов с TypeScript-типизацией и встроенной доступностью.
 
 ### Использование
 
 ```tsx
-import { Button, Card, Typography } from "antd";
+import { Button, Card, Typography } from "@mui/material";
 ```
 
 ### Кастомизация темы
 
-Тема определена в `src/components/AntdThemeWrapper.tsx` через `ConfigProvider`. Измените параметры `token.colorPrimary` и другие для адаптации под дизайн-систему.
+Тема определена в `src/components/MuiThemeProvider.tsx` через `createTheme`. Измените параметры `palette`, `typography` и другие для адаптации под дизайн-систему.
+
+## Структура страниц
+
+Проект использует общий `Layout` (`src/components/Layout.tsx`) для всех страниц:
+
+- **Header** — логотип слева, кнопки «Регистрация» и «Вход» справа.
+- **Footer** — ссылка на страницу «Контакты», иконки соцсетей (Telegram, VK) с tooltip при наведении.
 
 ## Проверки и production
 
@@ -52,7 +59,7 @@ npm run test:docs     # документационные проверки
 npm run test:e2e      # браузерные E2E-тесты (Chromium, production-сборка)
 ```
 
-Модульные тесты используют React Testing Library для проверки React-компонентов Ant Design в среде jsdom.
+Модульные тесты используют React Testing Library для проверки React-компонентов MUI в среде jsdom.
 
 Перед первым запуском E2E-тестов установите браузер:
 

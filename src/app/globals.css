@@ -1,5 +1,5 @@
-/* Базовые стили — Ant Design покрывает основные настройки.
-   Base styles — Ant Design covers most settings. */
+/* Базовые стили — MUI CssBaseline покрывает основные настройки.
+   Base styles — MUI CssBaseline covers most settings. */
 :root {
   color-scheme: light;
 }
