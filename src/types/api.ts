@@ -50,6 +50,10 @@ export interface UserCreate {
   // Whether the user is active (default true).
   is_active?: boolean;
 
+  // Роль пользователя (по умолчанию "user").
+  // User role (default "user").
+  role?: string;
+
   // Пароль (обязательно, 8-255 символов).
   // Password (required, 8-255 characters).
   password: string;
@@ -58,30 +62,88 @@ export interface UserCreate {
 // Данные для частичного обновления пользователя.
 // Data for partial update of a user.
 export interface UserPatch {
+  // Логин пользователя.
+  // User login.
   login?: string | null;
+
+  // Email пользователя.
+  // User email.
   email?: string | null;
+
+  // Телефон пользователя.
+  // User phone number.
   phone?: string | null;
+
+  // Фамилия пользователя.
+  // User last name.
   last_name?: string | null;
+
+  // Имя пользователя.
+  // User first name.
   first_name?: string | null;
+
+  // Отчество пользователя.
+  // User middle name.
   middle_name?: string | null;
+
+  // Дата рождения пользователя.
+  // User birth date.
   birth_date?: string | null;
+
+  // URL аватара пользователя.
+  // User avatar URL.
   avatar_url?: string | null;
+
+  // Адрес пользователя.
+  // User address.
   address?: string | null;
+
+  // Статус активности пользователя.
+  // User active status.
   is_active?: boolean | null;
 }
 
 // Данные для полного обновления пользователя.
 // Data for full update of a user (all fields optional).
 export interface UserUpdate {
+  // Логин пользователя.
+  // User login.
   login?: string | null;
+
+  // Email пользователя.
+  // User email.
   email?: string | null;
+
+  // Телефон пользователя.
+  // User phone number.
   phone?: string | null;
+
+  // Фамилия пользователя.
+  // User last name.
   last_name?: string | null;
+
+  // Имя пользователя.
+  // User first name.
   first_name?: string | null;
+
+  // Отчество пользователя.
+  // User middle name.
   middle_name?: string | null;
+
+  // Дата рождения пользователя.
+  // User birth date.
   birth_date?: string | null;
+
+  // URL аватара пользователя.
+  // User avatar URL.
   avatar_url?: string | null;
+
+  // Адрес пользователя.
+  // User address.
   address?: string | null;
+
+  // Статус активности пользователя.
+  // User active status.
   is_active?: boolean | null;
 }
 
@@ -128,9 +190,13 @@ export interface UserResponse {
   // Address.
   address?: string | null;
 
+  // Роль пользователя.
+  // User role.
+  role?: string;
+
   // Активный ли пользователь.
   // Whether the user is active.
-  is_active: boolean;
+  is_active?: boolean;
 
   // Дата создания.
   // Creation date.
@@ -173,66 +239,136 @@ export interface TicketUpdate {
 // Ответ API с данными обращения.
 // API response with ticket data.
 export interface TicketResponse {
+  // Идентификатор обращения.
+  // Ticket ID.
   id: number;
+
+  // Идентификатор пользователя-владельца.
+  // ID of the owning user.
   user_id: number;
+
+  // Идентификатор назначенного администратора.
+  // Assigned administrator ID.
   assigned_admin_id?: number | null;
+
+  // Статус обращения.
+  // Ticket status.
   status: TicketStatus;
+
+  // Дата создания.
+  // Creation date.
   created_at: string;
+
+  // Дата последнего обновления.
+  // Last update date.
   updated_at: string;
 }
 
 // Данные для создания сообщения обращения.
 // Data for creating a ticket message.
 export interface TicketMessageCreate {
+  // Текст сообщения.
+  // Message text.
   text?: string | null;
 }
 
 // Данные для обновления сообщения обращения.
 // Data for updating a ticket message.
 export interface TicketMessageUpdate {
+  // Новый текст сообщения.
+  // Updated message text.
   text?: string | null;
 }
 
 // Вложение сообщения обращения.
 // Ticket message attachment.
 export interface TicketMessageAttachmentCreate {
+  // URL вложения.
+  // Attachment URL.
   url: string;
+
+  // Размер файла в байтах.
+  // File size in bytes.
   file_size: number;
+
+  // Порядок вложения (по умолчанию 0).
+  // Attachment order (default 0).
   sort_order?: number;
 }
 
 // Ответ API с данными вложения сообщения.
 // API response with ticket message attachment data.
 export interface TicketMessageAttachmentResponse {
+  // URL вложения.
+  // Attachment URL.
   url: string;
+
+  // Размер файла в байтах.
+  // File size in bytes.
   file_size: number;
+
+  // Порядок вложения.
+  // Attachment order.
   sort_order?: number;
+
+  // Идентификатор вложения.
+  // Attachment ID.
   id: number;
 }
 
 // Ответ API с данными сообщения обращения.
 // API response with ticket message data.
 export interface TicketMessageResponse {
+  // Текст сообщения.
+  // Message text.
   text?: string | null;
+
+  // Идентификатор сообщения.
+  // Message ID.
   id: number;
+
+  // Идентификатор обращения.
+  // Ticket ID.
   ticket_id: number;
+
+  // Идентификатор отправителя.
+  // Sender ID.
   sender_id: number;
+
+  // Дата создания.
+  // Creation date.
   created_at: string;
+
+  // Дата последнего обновления.
+  // Last update date.
   updated_at: string;
+
+  // Вложения сообщения.
+  // Message attachments.
   attachments?: TicketMessageAttachmentResponse[];
 }
 
 // Данные для обновления статуса прочтения обращения.
 // Data for updating a ticket read status.
 export interface TicketReadStatusUpdate {
+  // Идентификатор пользователя.
+  // User ID.
   user_id: number;
 }
 
 // Ответ API со статусом прочтения обращения.
 // API response with ticket read status.
 export interface TicketReadStatusResponse {
+  // Идентификатор обращения.
+  // Ticket ID.
   ticket_id: number;
+
+  // Идентификатор пользователя.
+  // User ID.
   user_id: number;
+
+  // Дата прочтения.
+  // Read date.
   read_at?: string | null;
 }
 
@@ -268,6 +404,8 @@ export interface ValidationError {
 // Ответ об ошибке валидации.
 // Validation error response.
 export interface HTTPValidationError {
+  // Список ошибок валидации.
+  // List of validation errors.
   detail?: ValidationError[];
 }
 
@@ -291,16 +429,32 @@ export interface UsersListParams {
 // Параметры запроса списка обращений.
 // Parameters for listing tickets.
 export interface TicketsListParams {
+  // Фильтр по идентификатору пользователя.
+  // Filter by user ID.
   user_id?: number | null;
+
+  // Фильтр по статусу обращения.
+  // Filter by ticket status.
   status?: TicketStatus | null;
+
+  // Максимальное количество обращений.
+  // Maximum number of tickets.
   limit?: number;
+
+  // Смещение для пагинации.
+  // Pagination offset.
   offset?: number;
 }
 
 // Параметры запроса списка сообщений обращения.
 // Parameters for listing ticket messages.
 export interface TicketMessagesListParams {
+  // Максимальное количество сообщений.
+  // Maximum number of messages.
   limit?: number;
+
+  // Смещение для пагинации.
+  // Pagination offset.
   offset?: number;
 }
 
@@ -340,24 +494,32 @@ export type HealthCheckResponse = Record<string, unknown>;
 // Параметры для операций с пользователем по ID.
 // Parameters for user operations by ID.
 export interface UserByIdParams {
+  // Идентификатор пользователя.
+  // User ID.
   user_id: number;
 }
 
 // Параметры операции с обращением по ID.
 // Parameters for ticket operations by ID.
 export interface TicketByIdParams {
+  // Идентификатор обращения.
+  // Ticket ID.
   ticket_id: number;
 }
 
 // Параметры операции с сообщением по ID.
 // Parameters for ticket message operations by ID.
 export interface TicketMessageByIdParams {
+  // Идентификатор сообщения.
+  // Message ID.
   message_id: number;
 }
 
 // Параметры операции с вложением по ID.
 // Parameters for ticket attachment operations by ID.
 export interface TicketAttachmentByIdParams {
+  // Идентификатор вложения.
+  // Attachment ID.
   attachment_id: number;
 }
 
@@ -365,6 +527,7 @@ export interface TicketAttachmentByIdParams {
 // Types for all API endpoints.
 export interface ApiEndpoints {
   // GET /users/ — список пользователей.
+  // GET /users/ — list users.
   "GET /users/": {
     params: UsersListParams;
     response: UsersListResponse;
@@ -372,6 +535,7 @@ export interface ApiEndpoints {
   };
 
   // POST /users/ — создать пользователя.
+  // POST /users/ — create a user.
   "POST /users/": {
     body: UserCreate;
     response: UserCreateResponse;
@@ -379,6 +543,7 @@ export interface ApiEndpoints {
   };
 
   // GET /users/{user_id} — получить пользователя.
+  // GET /users/{user_id} — retrieve a user.
   "GET /users/{user_id}": {
     params: UserByIdParams;
     response: UserGetResponse;
@@ -386,6 +551,7 @@ export interface ApiEndpoints {
   };
 
   // PUT /users/{user_id} — полное обновление.
+  // PUT /users/{user_id} — fully update a user.
   "PUT /users/{user_id}": {
     params: UserByIdParams;
     body: UserUpdate;
@@ -394,6 +560,7 @@ export interface ApiEndpoints {
   };
 
   // PATCH /users/{user_id} — частичное обновление.
+  // PATCH /users/{user_id} — partially update a user.
   "PATCH /users/{user_id}": {
     params: UserByIdParams;
     body: UserPatch;
@@ -402,30 +569,39 @@ export interface ApiEndpoints {
   };
 
   // DELETE /users/{user_id} — удалить пользователя.
+  // DELETE /users/{user_id} — delete a user.
   "DELETE /users/{user_id}": {
     params: UserByIdParams;
     response: UserDeleteResponse;
     error: HTTPValidationError;
   };
 
+  // GET /tickets/ — список обращений.
+  // GET /tickets/ — list tickets.
   "GET /tickets/": {
     params: TicketsListParams;
     response: TicketResponse[];
     error: HTTPValidationError;
   };
 
+  // POST /tickets/ — создать обращение.
+  // POST /tickets/ — create a ticket.
   "POST /tickets/": {
     body: TicketCreate;
     response: TicketResponse;
     error: HTTPValidationError;
   };
 
+  // GET /tickets/{ticket_id} — получить обращение.
+  // GET /tickets/{ticket_id} — retrieve a ticket.
   "GET /tickets/{ticket_id}": {
     params: TicketByIdParams;
     response: TicketResponse;
     error: HTTPValidationError;
   };
 
+  // PUT /tickets/{ticket_id} — обновить обращение.
+  // PUT /tickets/{ticket_id} — update a ticket.
   "PUT /tickets/{ticket_id}": {
     params: TicketByIdParams;
     body: TicketUpdate;
@@ -433,18 +609,24 @@ export interface ApiEndpoints {
     error: HTTPValidationError;
   };
 
+  // DELETE /tickets/{ticket_id} — удалить обращение.
+  // DELETE /tickets/{ticket_id} — delete a ticket.
   "DELETE /tickets/{ticket_id}": {
     params: TicketByIdParams;
     response: null;
     error: HTTPValidationError;
   };
 
+  // GET /tickets/{ticket_id}/messages/ — список сообщений.
+  // GET /tickets/{ticket_id}/messages/ — list messages.
   "GET /tickets/{ticket_id}/messages/": {
     params: TicketByIdParams & TicketMessagesListParams;
     response: TicketMessageResponse[];
     error: HTTPValidationError;
   };
 
+  // POST /tickets/{ticket_id}/messages/ — создать сообщение.
+  // POST /tickets/{ticket_id}/messages/ — create a message.
   "POST /tickets/{ticket_id}/messages/": {
     params: TicketByIdParams;
     body: TicketMessageCreate;
@@ -452,6 +634,8 @@ export interface ApiEndpoints {
     error: HTTPValidationError;
   };
 
+  // PUT /tickets/messages/{message_id} — обновить сообщение.
+  // PUT /tickets/messages/{message_id} — update a message.
   "PUT /tickets/messages/{message_id}": {
     params: TicketMessageByIdParams;
     body: TicketMessageUpdate;
@@ -459,18 +643,24 @@ export interface ApiEndpoints {
     error: HTTPValidationError;
   };
 
+  // DELETE /tickets/messages/{message_id} — удалить сообщение.
+  // DELETE /tickets/messages/{message_id} — delete a message.
   "DELETE /tickets/messages/{message_id}": {
     params: TicketMessageByIdParams;
     response: null;
     error: HTTPValidationError;
   };
 
+  // GET /tickets/messages/{message_id}/attachments/ — список вложений.
+  // GET /tickets/messages/{message_id}/attachments/ — list attachments.
   "GET /tickets/messages/{message_id}/attachments/": {
     params: TicketMessageByIdParams;
     response: TicketMessageAttachmentResponse[];
     error: HTTPValidationError;
   };
 
+  // POST /tickets/messages/{message_id}/attachments/ — добавить вложение.
+  // POST /tickets/messages/{message_id}/attachments/ — add an attachment.
   "POST /tickets/messages/{message_id}/attachments/": {
     params: TicketMessageByIdParams;
     body: TicketMessageAttachmentCreate;
@@ -478,6 +668,8 @@ export interface ApiEndpoints {
     error: HTTPValidationError;
   };
 
+  // PUT /tickets/attachments/{attachment_id} — обновить вложение.
+  // PUT /tickets/attachments/{attachment_id} — update an attachment.
   "PUT /tickets/attachments/{attachment_id}": {
     params: TicketAttachmentByIdParams;
     body: TicketMessageAttachmentCreate;
@@ -485,18 +677,24 @@ export interface ApiEndpoints {
     error: HTTPValidationError;
   };
 
+  // DELETE /tickets/attachments/{attachment_id} — удалить вложение.
+  // DELETE /tickets/attachments/{attachment_id} — delete an attachment.
   "DELETE /tickets/attachments/{attachment_id}": {
     params: TicketAttachmentByIdParams;
     response: null;
     error: HTTPValidationError;
   };
 
+  // GET /tickets/{ticket_id}/read-status/ — получить статусы прочтения.
+  // GET /tickets/{ticket_id}/read-status/ — retrieve read statuses.
   "GET /tickets/{ticket_id}/read-status/": {
     params: TicketByIdParams;
     response: TicketReadStatusResponse[];
     error: HTTPValidationError;
   };
 
+  // POST /tickets/{ticket_id}/read-status/ — обновить статус прочтения.
+  // POST /tickets/{ticket_id}/read-status/ — update a read status.
   "POST /tickets/{ticket_id}/read-status/": {
     params: TicketByIdParams;
     body: TicketReadStatusUpdate;
@@ -505,6 +703,7 @@ export interface ApiEndpoints {
   };
 
   // GET /health — проверка здоровья.
+  // GET /health — health check.
   "GET /health": {
     response: HealthCheckResponse;
   };
