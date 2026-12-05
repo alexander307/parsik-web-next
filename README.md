@@ -1,6 +1,11 @@
 # Next.js App
 
-Минимальное приложение на Next.js с App Router и TypeScript.
+Минимальное приложение на Next.js с App Router и TypeScript. Создано для демонстрации компетенций в резюме.
+
+## Резюме
+
+- [HH.ru — резюме](https://hh.ru/resume/3bf9acbfff0216f6e30039ed1f74746255364a?hhtmFrom=main)
+- `public/resume/resume.pdf` — статичная ссылка на резюме (положите файл сюда)
 
 ## Разработка
 
@@ -41,6 +46,29 @@ import { Button, Card, Typography } from "@mui/material";
 
 - **Header** — логотип слева, кнопки «Регистрация» и «Вход» справа.
 - **Footer** — ссылка на страницу «Контакты», иконки соцсетей (Telegram, VK) с tooltip при наведении.
+
+### Страница входа
+
+Страница `/login` — форма авторизации с полем, которое принимает логин, email или телефон + пароль.
+
+## Используемые технологии
+
+- **Frontend:** Next.js 16, React 19, TypeScript, MUI v6
+- **Тесты:** Vitest 4, Playwright, React Testing Library
+- **Мок-сервер:** MSW (Mock Service Worker)
+- **Управление:** OpenSpec, npm, Git, ESLint
+
+## Тестовые пользователи
+
+Данные для тестирования страницы входа (моки в `src/mocks/users.ts`):
+
+| # | Логин | Email | Телефон | Пароль |
+|---|---|---|---|---|
+| 1 | `ivan_petrov` | `ivan@example.com` | `+7 (999) 111-11-11` | `password123` |
+| 2 | `maria_sidorova` | `maria@example.com` | `+7 (999) 222-22-22` | `password123` |
+| 3 | `alexey_ivanov` | `alexey@example.com` | `+7 (999) 333-33-33` | `password123` |
+
+**Как войти:** введите любой логин, email или телефон из таблицы + пароль `password123`.
 
 ## Проверки и production
 

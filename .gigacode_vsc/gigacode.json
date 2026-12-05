@@ -1,0 +1,30 @@
+{
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "edit": {
+      "src/**": "allow",
+      "openspec/**": "allow",
+      ".github/agents/**": "allow",
+      "*.md": "allow",
+      "package.json": "allow",
+      "package-lock.json": "allow",
+      "README.md": "allow",
+      "vitest.config.ts": "allow",
+      "playwright.config.ts": "allow",
+      "next.config.ts": "allow",
+      "tsconfig.json": "allow",
+      "eslint.config.mjs": "allow",
+      "tests/**": "allow",
+      "*": "ask"
+    },
+    "bash": {
+      "npm *": "allow",
+      "npx *": "allow",
+      "*": "ask"
+    },
+    "write": "ask",
+    "question": "ask"
+  }
+}

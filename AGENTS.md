@@ -31,3 +31,7 @@ When ready to save the current opsx iteration, invoke `.github/agents/commit-age
 ## Opsx change tracker
 
 At the end of each opsx iteration, before the final commit, invoke `.github/agents/opsx-change-tracker.agent.md` to detect changes made outside the opsx cycle and update `ABOUT.md` / `ABOUT_RU.md` accordingly. The agent does not modify application code or create commits.
+
+## API Type Syncer
+
+When the backend API changes, invoke `.github/agents/api-type-syncer.agent.md` to check API availability at `127.0.0.1:8000` and update TypeScript types in `src/types/api.ts` from the live OpenAPI spec. The agent does not modify application logic.
