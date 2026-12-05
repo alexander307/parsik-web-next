@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AntdThemeWrapper from "../components/AntdThemeWrapper";
+
+// Инициализация мок-сервера в режиме разработки для имитации API.
+// Initialize mock server in development mode for API simulation.
+if (typeof window !== "undefined") {
+  import("../mocks/browser").then(({ worker }) => {
+    worker.start();
+  });
+}
 
 // Метаданные документа: заголовок и описание.
 // Document metadata: title and description.
@@ -13,7 +22,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AntdThemeWrapper>{children}</AntdThemeWrapper>
+      </body>
     </html>
   );
 }

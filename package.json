@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:mock": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -13,17 +14,24 @@
     "test": "npm run lint && npm run test:unit && npm run test:docs && npm run test:e2e"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "antd": "^6.7.2",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.0",
+    "jsdom": "^25.0.1",
+    "msw": "^2.15.0",
     "typescript": "^5",
     "vitest": "^4.1.12"
   }
